@@ -18,7 +18,13 @@ set -euo pipefail
 
 REPO_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
 
-CONTAINER_ENGINE=${CONTAINER_ENGINE:-podman}
+if [[ -z "${CONTAINER_ENGINE:-}" ]]; then
+  if command -v docker >/dev/null 2>&1; then
+    CONTAINER_ENGINE=docker
+  else
+    CONTAINER_ENGINE=podman
+  fi
+fi
 CRD_DOCS_GENERATOR_VERSION=0.11.4
 
 DESTINATION="${REPO_ROOT}/docs/content/reference/crd"
